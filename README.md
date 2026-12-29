@@ -1,5 +1,9 @@
-﻿# Filipe Rael Ribeiro — Portfolio
+# Filipe Rael Ribeiro — Portfolio
 
 [Live portfolio](https://raelribeiro.vercel.app) · Português / English
 
-Open index.html in a browser. The project assistant matches questions against curated public facts locally. No conversation storage, external model or API key required. Edit data and answer() to update the assistant. Deploy this folder as a static site.
+Serve with python -m http.server 8000 and open http://localhost:8000. Project links and profile facts live in index.html.
+
+The assistant works without a model. Visitors can opt into in-browser generation with Qwen2.5-0.5B-Instruct (q8, about 515 MB) via Transformers.js in model.js. Model assets are downloaded from Hugging Face and jsDelivr. Questions are processed locally. Generated summaries may be inaccurate, so the original profile facts remain visible. Closing the page or disabling AI stops the worker.
+
+Deploy index.html and model.js as static files on Vercel.
