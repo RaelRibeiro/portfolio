@@ -1,0 +1,90 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Filipe Rael Ribeiro — Software Engineer</title><meta name="description" content="Filipe Rael Ribeiro · Full-stack software engineer in Brazil. Payments, APIs, mobile, AI and data engineering."><style>
+*{box-sizing:border-box}body{margin:auto;background:#faf9f3;color:#17253b;font:16px/1.55 Arial,sans-serif;--blue:#244bdf}main,header,footer{width:min(1120px,89%);margin:auto}header,nav,footer,.row,.actions,.bar{display:flex;align-items:center;justify-content:space-between;gap:20px}header{height:92px;border-bottom:1px solid #c6c9c6}a,button{color:inherit;text-decoration:none;cursor:pointer;font:inherit}button{background:none;border:0;padding:0}a:hover,button:hover{color:var(--blue);text-decoration:underline}nav{gap:34px;font-size:15px}.logo{font:bold 21px monospace;letter-spacing:-1px}.logo b,em{color:var(--blue);font-style:normal}#lang,.mono,small,.tags{font:14px/1.55 'Courier New',monospace}#lang{border:1px solid;padding:4px 10px;border-radius:5px}.hero{display:grid;grid-template-columns:55% 45%;align-items:center;padding:76px 0 84px}.mono{font-weight:bold;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue)}h1{font-size:clamp(66px,7.8vw,104px);line-height:.96;letter-spacing:-.077em;margin:24px 0}p{color:#445168;max-width:530px;font-size:19px}.actions{justify-content:flex-start;margin-top:32px;flex-wrap:wrap}.primary{background:var(--blue);color:white!important;padding:14px 21px;border-radius:8px;font-weight:bold;box-shadow:0 3px #102a93}.actions a{font-weight:bold;padding:10px}canvas{width:100%;image-rendering:pixelated}.art{background:radial-gradient(#d8d9d3 1px,transparent 1px) center/16px 16px;mask-image:radial-gradient(ellipse,#000 62%,transparent 76%)}h2{font-size:clamp(32px,4vw,46px);letter-spacing:-.055em;margin:0}.bar{border-bottom:2px solid;padding-bottom:18px;flex-wrap:wrap}.row{padding:25px 0;border-bottom:1px solid #c6c9c6}.row div{flex:1}.row p{margin:4px 0;font-size:16px}.row strong{font-size:23px;letter-spacing:-.04em}.row a,small{color:var(--blue)}.tags{color:#515c6c}.row small{align-self:flex-start;padding-top:6px}select,input{font:inherit;background:white;border:1px solid #bbc0cb;padding:10px;border-radius:6px}footer{padding:54px 0;flex-wrap:wrap}dialog{width:min(460px,96vw);height:min(640px,90dvh);border:1px solid;border-radius:16px;padding:20px;color:inherit;background:#faf9f3}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#0a173e77}#log{flex:1;overflow:auto;white-space:pre-line;overflow-wrap:anywhere;padding:12px 0}#log div{background:#e7ebf4;padding:12px;margin-bottom:12px;border-radius:10px}#log .q{background:var(--blue);color:white;margin-left:12%}#log a{text-decoration:underline;color:var(--blue)}form{display:flex;gap:8px}input{min-width:0;flex:1}#suggest button{font-size:14px;color:var(--blue);margin:4px 12px 12px 0;text-decoration:underline}
+@media(max-width:760px){header{height:72px}nav{gap:14px}nav a:first-child,.row small{display:none}.hero{grid-template-columns:1fr;padding:46px 0 32px}.art{width:min(100%,380px);margin:24px auto 0}h1{font-size:clamp(54px,14vw,84px)}p{font-size:17px}.actions{gap:8px}.row{gap:8px;flex-wrap:wrap}.row div{flex-basis:100%}.logo{font-size:17px}.primary{padding:12px 14px}footer{gap:14px}}
+</style><header><a class="logo" href="#"><b>&lt;/&gt;</b> raelribeiro</a><nav><a href="#projects" id="work"></a><a href="#contact" id="ct"></a><button id="lang"></button></nav></header>
+<main><section class="hero"><div><span class="mono">Full-stack engineer</span><h1>Filipe Rael<br>Ribeiro<em>.</em></h1><p id="intro"></p><div class="actions"><button class="primary" id="ask"></button><a href="#projects" id="jump"></a></div></div><button class="art" aria-label="Chat"><canvas width="160" height="132"></canvas></button></section>
+<section id="projects"><div class="bar"><h2 id="title"></h2><select aria-label="Filter" id="filter"></select></div><div id="list"></div></section></main>
+<footer id="contact"><a href="mailto:raelribeiro1004@gmail.com">raelribeiro1004@gmail.com ↗</a><nav><a style="display:block" href="https://github.com/RaelRibeiro">GitHub ↗</a><a href="https://www.linkedin.com/in/filipe-rael/">LinkedIn ↗</a><button id="chat">Chat ↗</button></nav></footer>
+<dialog><div class="bar"><strong>Rael / Chat</strong><button aria-label="Close" onclick="this.closest('dialog').close()">✕</button></div><div id="log" role="log"></div><div id="suggest"></div><form><input required maxlength="400" aria-label="Question"><button class="primary" aria-label="Send">➜</button></form></dialog>
+<script>
+const $=s=>document.querySelector(s),c=$('canvas').getContext('2d'),ink='#15233d',blue='#3154e9',white='#fffceb',gray='#a5b1c9',shade='#64789d'
+function r(x,y,w,h,f=ink){c.fillStyle=f;c.fillRect(x,y,w,h)}
+function box(x,y,w,h,f,d=2){r(x+d,y,w-d*2,h);r(x,y+d,w,h-d*2);r(x+d,y+d,w-d*2,h-d*2,f)}
+function star(x,y){r(x-4,y,9,1,blue);r(x,y-4,1,9,blue);r(x-1,y-1,3,3,blue)}
+function draw(blink){
+c.clearRect(0,0,160,132)
+for(let i=0;i<12;i++)r(15+Math.abs(6-i)*4,109+i,132-Math.abs(6-i)*8,1,'#c2cbe4')
+star(23,39);star(131,24);star(119,10);star(145,51)
+box(49,85,60,13,shade);box(39,16,79,73,shade);r(105,20,11,65,gray)
+for(let i=0;i<5;i++)r(108,54+i*4,6,2,shade)
+box(32,16,74,73,'#dfdfd3');r(35,18,67,3,white);r(34,21,3,63,white);r(37,84,65,3,gray)
+box(39,25,60,46,shade);box(42,28,54,40,'#102043')
+for(let i=31;i<66;i+=3)r(45,i,48,1,'#192c52')
+for(let x of [56,78])r(x,blink?45:39,5,blink?2:10,'#75f7ed')
+r(62,54,3,3,'#75f7ed');r(65,57,10,2,'#75f7ed');r(75,54,3,3,'#75f7ed')
+r(41,76,6,4,blue);r(76,76,20,3);r(91,80,4,2,shade)
+for(let i=0;i<6;i++){r(36-i*2,96+i*3,68+i*4,4);r(38-i*2,98+i*3,64+i*4,2,i===5?shade:white);if(i<4)for(let j=0;j<11;j++)r(40-i+j*6,98+i*3,5,2,j===10?blue:shade)}
+r(120,92,2,13);r(113,91,9,2);box(113,101,15,14,gray);r(116,103,8,8,white);r(119,102,2,5)
+box(132,83,17,19,blue);r(134,85,5,14,'#618eff');r(129,81,23,5);r(131,82,19,2,white)
+for(let i=0;i<12;i++){r(139,69+i,3,2);r(139-i,68+i,3,3);r(139+i,63+i,3,3);r(142+i,76-i,3,3)}
+r(133,70,5,6,'#129883');r(142,65,4,8,'#129883');r(146,71,5,4,'#129883')
+}
+draw(false);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{draw(true);setTimeout(()=>draw(false),155)},4200)
+let en=!navigator.language.startsWith('pt'),T=(a,b)=>en?b:a
+const data=[
+['payment-core','Payment Core','Java · Spring Boot · PostgreSQL · Kafka · Redis','Pagamentos atômicos. Em teste local, 32 requisições simultâneas com a mesma chave geraram um único débito e preservaram a soma dos saldos.','Atomic payments. In a local test, 32 concurrent requests with the same key produced one debit and preserved total balances.'],
+['EntrevistaMais','Entrevista+','React.js · Next.js · TypeScript · Firebase · Android','Agenda para recrutadores com sincronização em tempo real entre web e Android. Também desenvolvi uma versão em React Native, sem publicação nas lojas.','Scheduling for recruiters with real-time sync across web and Android. I also built a React Native version. No app store releases.'],
+['support-intelligence','Support Intelligence','Python · FastAPI · React · MCP · pgvector','Assistente de suporte que baseia respostas em evidências e oferece busca vetorial opcional.','Support assistant that grounds answers in evidence and supports optional vector search.'],
+['rota-clara-market','Rota Clara','Angular · Java · Spring Boot · PostgreSQL','Loja virtual com checkout transacional e testes de concorrência.','Online store with transactional checkout and concurrency tests.'],
+['ai-evaluation-desk','AI Evaluation Desk','TypeScript · SQLite · Excel · Word','Revisão de artefatos com rastreabilidade e relatórios. Compara acertos e custo por resposta correta em tarefas equivalentes.','Traceable artifact reviews and reports. Compares accuracy and cost per correct answer on matching tasks.'],
+['stream-pulse','Stream Pulse','Python · Kafka · PostgreSQL · Spark','Ingestão de vendas com reprocessamento seguro e auditoria em Spark.','Sales ingestion with safe event replay and Spark audits.'],
+['event-ledger','Event Ledger','Rust · Docker','Registro de eventos com outbox transacional e proteção contra reprocessamento.','Event ingestion with a transactional outbox and replay protection.'],
+['identity-gateway','Identity Gateway','Java · Spring Security · OAuth 2 · Redis','Controle de acesso por organização e revogação de tokens.','Tenant-aware access control and token revocation.'],
+['order-intake-relay','Order Intake Relay','Python · FastAPI · AWS Lambda · SQS · SNS · DynamoDB','Recebimento de pedidos para ERP com processamento assíncrono.','ERP order intake with asynchronous processing.'],
+['cloudops-monitor','CloudOps Monitor','Go · AWS · Prometheus','Monitoramento de disponibilidade e planejamento de custos em nuvem.','Availability probes and cloud cost planning.'],
+['enterprise-crm','Enterprise CRM','C# · ASP.NET Core · EF Core · React · SQL Server','Funil de vendas com separação de dados por organização.','Sales pipeline with tenant-specific data.'],
+['carrier-quote-bridge','Carrier Quote Bridge','C# · ASP.NET Core · REST · SOAP','Integração de cotações de frete entre APIs REST e serviços SOAP.','Shipping quotes through a REST-to-SOAP adapter.'],
+['stock-reconciliation','Stock Reconciliation','PHP · Laravel · SQL','Conciliação de estoque com importação de CSV do ERP e relatórios SQL.','Inventory reconciliation with ERP CSV imports and SQL reports.'],
+['Obsidian','Obsidian','C# · Minecraft Bedrock','Software de servidor dedicado para Minecraft Bedrock.','Dedicated server software for Minecraft Bedrock.']]
+const link=i=>'https://github.com/RaelRibeiro/'+data[i][0],filter=$('#filter'),dlg=$('dialog'),log=$('#log'),input=$('input')
+function render(){ $('#list').innerHTML=data.map(([slug,name,stack,pt,eng],i)=>filter.value&& !stack.split(' · ').includes(filter.value)?'':'<article class="row"><small>'+String(i+1).padStart(2,'0')+'</small><div><strong>'+name+'</strong><p>'+(en?eng:pt)+'</p><span class="tags">'+stack+'</span></div>'+(i===1?'<a href="https://entrevista-mais.vercel.app">Demo ↗</a>':'')+'<a href="'+link(i)+'">GitHub ↗</a></article>').join('')}
+filter.onchange=render
+function say(txt,q=false,ids=[]){let d=document.createElement('div');d.textContent=txt;if(q)d.className='q';for(let i of ids){let a=document.createElement('a');a.href=link(i);a.textContent=data[i][1]+' ↗ ';a.target='_blank';a.rel='noopener';d.append(document.createElement('br'),a)}log.append(d);log.scrollTop=log.scrollHeight}
+function init(){
+document.documentElement.lang=en?'en':'pt-BR'
+$('#lang').textContent=en?'PT':'EN';$('#work').textContent=T('Projetos','Projects');$('#ct').textContent=T('Contato','Contact')
+$('#intro').textContent=T('Desenvolvo APIs, aplicações web e mobile no Brasil. Há mais de seis anos, trabalho com pagamentos, comércio eletrônico e automação.','I build APIs, web and mobile apps from Brazil. I have over six years of experience in payments, e-commerce and automation.')
+$('#ask').textContent=T('Pergunte sobre mim ↗','Ask about me ↗');$('#jump').textContent=T('Ver projetos ↓','View projects ↓')
+$('#title').textContent=T('Projetos','Projects')+' / '+data.length
+filter.innerHTML='<option value="">'+T('Todas as tecnologias','All technologies')+'</option>'+[...new Set(data.flatMap(a=>a[2].split(' · ')))].sort().map(x=>'<option>'+x+'</option>').join('');render()
+log.replaceChildren();say(T('Sou o assistente do Filipe. Consulto o perfil profissional e os projetos dele. A conversa fica neste navegador.','I’m Filipe’s assistant. I use his professional profile and projects. This conversation stays in your browser.'))
+input.placeholder=T('Faça uma pergunta…','Ask a question…')
+$('#suggest').replaceChildren();for(let s of T(['Experiência','Projetos Python','Contato'],['Experience','Python projects','Contact'])){let b=document.createElement('button');b.textContent=s;b.onclick=()=>answer(s);$('#suggest').append(b)}}
+$('#lang').onclick=()=>{en=!en;init()};init()
+for(let b of document.querySelectorAll('#chat,#ask,.art'))b.onclick=()=>{dlg.showModal();input.focus()}
+const norm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9+#]+/g,' ').trim()
+function answer(raw){
+say(raw,true);input.value='';let s=norm(raw),out=[],ids=[],add=(a,b)=>out.push(T(a,b))
+if(/cpf|telefone|whatsapp|phone|address|endereco|privad|private|famil|\bidade\b|\bage\b|birth|password|senha|salary|salario/.test(s))return say(T('Só compartilho informações profissionais públicas. Contato: raelribeiro1004@gmail.com','I only share public professional information. Contact: raelribeiro1004@gmail.com'))
+if(/contat|contact|email|e mail|linkedin|contrat|hire|available|disponib|orcamento|budget|rate|preco/.test(s))add('Para confirmar prazos, disponibilidade e valores, fale diretamente com Filipe','For availability, timelines and pricing, contact Filipe directly'),out.push('raelribeiro1004@gmail.com · linkedin.com/in/filipe-rael/')
+if(/formacao|educa|degree|faculdade|estud|gradu|university|school/.test(s))add('Técnico em Informática e graduando em Engenharia de Software na Estácio.','Technical degree in IT. Currently studying Software Engineering at Estácio.')
+if(/idioma|lingua|speak|english|ingles|portugu|fluenc/.test(s))add('Português nativo e inglês avançado (C1).','Native Portuguese and advanced English (C1).')
+if(/experi|curricul|resume|about|quem|who|anos|years|background|client|histor|freela|perfil|\bcv\b/.test(s))add('Filipe trabalhou como desenvolvedor autônomo de janeiro de 2020 a novembro de 2026. Atendeu cerca de 16 clientes recorrentes por mês, desde o levantamento de requisitos até o suporte em produção, em pagamentos, lojas virtuais e agendamento.','Filipe worked independently from January 2020 to November 2026. He supported about 16 recurring clients per month, from requirements through production support, across payments, e-commerce and scheduling.')
+if(/where|onde|based|localiza|pais|brazil/.test(s))add('Filipe trabalha a partir do Brasil.','Filipe is based in Brazil.')
+if(/redis|performance|latenc|otimiz|optim|cache|desempenho|commerce/.test(s))add('Em um e-commerce, Filipe usou Redis para reduzir leituras de 4,5–10 segundos para 0,3–0,9 segundo, dependendo da consulta.','In an e-commerce rebuild, Filipe used Redis to cut data reads from 4.5–10 seconds to 0.3–0.9 seconds depending on the query.')
+if(/stack|skill|tecnolog|technolog|linguagens|languages|backend|front.?end|node|playwright|javascript|conhec|domina/.test(s))add('Trabalha com TypeScript, Node.js, React, Python, Java, PHP e SQL. Usa AWS, Docker, GitHub Actions e Playwright.','He works with TypeScript, Node.js, React, Python, Java, PHP and SQL. His tools include AWS, Docker, GitHub Actions and Playwright.')
+if(/movo/.test(s))add('Movo é um projeto em desenvolvimento para um comércio local, com React Native no Android.','Movo is in development for a local business using React Native on Android.')
+if(/codex|agentic|agentes/.test(s))add('Usa Codex para organizar decisões de arquitetura, implementar mudanças e revisar resultados com testes.','He uses Codex to plan architecture, implement changes and review results with tests.')
+let has=k=>(' '+s+' ').includes(' '+norm(k)+' ')
+if(/\breact\b/.test(s)&&!/native/.test(s))s+=' react js';let names=data.flatMap((a,i)=>has(a[1])||has(a[0])?[i]:[])
+ids=names.length?names:data.flatMap((a,i)=>a[2].split(' · ').some(k=>has(k)||has(k.replace('.js','')))?[i]:[])
+if(!names.length){for(let [re,i] of [[/payment|pagamento|debit|idempoten|concorr|concurr/,0],[/mobile|android|ios|react native|app store|play store|agendamento/,1],[/\b(ai|ia|llm|rag)\b|inteligencia/,2],[/loja|commerce|checkout/,3],[/\b(ai|ia|llm)\b|avalia/,4]])if(re.test(s))ids.push(i)}
+if(!ids.length&&!out.length&&/projetos|projects|github|portfolio/.test(s))ids=data.map((_,i)=>i)
+if(/mentor|ensin|teach/.test(s))add('Filipe ensinou programação a cerca de seis ou sete pessoas.','Filipe taught programming to around six or seven people.')
+if(/pocketmine|minecraft|plugins/.test(s))add('Criou plugins para PocketMine-MP, incluindo inventário sincronizado por MySQL e estatísticas com dados de mais de 15 mil usuários.','Built PocketMine-MP plugins including MySQL inventory sync and a stats database with over 15,000 user records.')
+if(/^(oi|ola|hello|hi|hey|bom dia)$/.test(s))add('Olá! Você pode perguntar sobre projetos, experiência, formação ou contato.','Hi! Ask about projects, experience, education or contact details.')
+ids=[...new Set(ids)]
+if(ids.length)out.push(...ids.map(i=>data[i][1]+' — '+data[i][en?4:3]+' '+data[i][2]+'.'))
+say(out.join('\n\n')||T('Não tenho essa informação confirmada. Tente o nome de um projeto ou tecnologia, ou escreva para raelribeiro1004@gmail.com.','I can’t verify that from the profile. Try a project or technology name, or email raelribeiro1004@gmail.com.'),false,ids)}
+$('form').onsubmit=e=>{e.preventDefault();if(input.value.trim())answer(input.value.trim())}
+</script></html>
