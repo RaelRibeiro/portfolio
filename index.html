@@ -88,15 +88,16 @@ if(m.failed)return fail()
 if(m.progress!=null)mode.textContent='Qwen · '+m.progress+'% ×'
 if(m.ready){ready=true;mode.textContent=T('● IA local ativa · Desligar','● Local AI active · Disable')}
 if(m.text&&pending){clearTimeout(timer);let el=pending;pending=null;mode.textContent=T('● IA local ativa · Desligar','● Local AI active · Disable')
-if(m.text.length>6&&m.text.length<280&&!/nascimento|birth|fict|https|@/i.test(m.text)&&!/https?:|@|<\||\d+(?:[.,]\d+)?/g.test(m.text.replace(/\d+(?:[.,]\d+)?/g,n=>el.innerText.includes(n)?'':n))){
-let summary=document.createElement('p');summary.style.fontSize='15px';summary.textContent=T('IA · ','AI · ')+m.text;el.prepend(summary)
+if(m.selected&&el.textContent.includes(m.text)&&el.firstChild.nodeType===3){
+let node=el.firstChild;let pos=node.data.indexOf(m.text)
+if(pos>=0){let highlight=node.splitText(pos);highlight.splitText(m.text.length);let mark=document.createElement('strong');mark.style.color='#78e7cf';highlight.replaceWith(mark);mark.append(highlight);let label=document.createElement('small');label.textContent=T('Trecho selecionado pela IA','AI-selected passage');el.prepend(label,document.createElement('br'))}
 }}
 }
 worker.postMessage({})
 }
 function enrich(question,facts){
 if(!ready||pending||!facts||facts.includes('@'))return;facts=facts.slice(0,1400)
-pending=log.lastElementChild;mode.textContent=T('Gerando resposta… ×','Generating answer… ×')
+pending=log.lastElementChild;mode.textContent=T('Selecionando trecho… ×','Selecting passage… ×')
 timer=setTimeout(reset,60000)
 worker.postMessage({question,facts,en})
 }
@@ -122,6 +123,6 @@ if(/pocketmine|minecraft|plugins/.test(s))add('Criou plugins para PocketMine-MP,
 if(/^(oi|ola|hello|hi|hey|bom dia)$/.test(s))add('Olá! Você pode perguntar sobre projetos, experiência, formação ou contato.','Hi! Ask about projects, experience, education or contact details.')
 ids=[...new Set(ids)]
 if(ids.length)out.push(...ids.map(i=>data[i][1]+' — '+data[i][en?4:3]+' '+data[i][2]+'.'))
-say(out.join('\n\n')||T('Não tenho essa informação confirmada. Tente o nome de um projeto ou tecnologia, ou escreva para raelribeiro1004@gmail.com.','I can’t verify that from the profile. Try a project or technology name, or email raelribeiro1004@gmail.com.'),false,ids);enrich(raw,out.join(' ')||T('Filipe trabalha com Node.js, React, Java, Python e SQL. Atuou como autônomo de 2020 a 2026. Se faltar informação, responda que não há confirmação.','Filipe works with Node.js, React, Java, Python and SQL. Independent from 2020 to 2026. Say if information is missing.'))}
+say(out.join('\n\n')||T('Não tenho essa informação confirmada. Tente o nome de um projeto ou tecnologia, ou escreva para raelribeiro1004@gmail.com.','I can’t verify that from the profile. Try a project or technology name, or email raelribeiro1004@gmail.com.'),false,ids);enrich(raw,out.join('\n\n'))}
 $('form').onsubmit=e=>{e.preventDefault();if(input.value.trim())answer(input.value.trim())}
 </script></html>
